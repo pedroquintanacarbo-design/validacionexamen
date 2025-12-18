@@ -1,0 +1,7 @@
+{
+  "name": "validacionexamen",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
