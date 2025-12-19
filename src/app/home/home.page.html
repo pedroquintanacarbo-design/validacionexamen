@@ -1,20 +1,37 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
-  </ion-toolbar>
-</ion-header>
+<ion-content>
+  <div class="flex-center">
+    <form [formGroup]="registerForm" (ngSubmit)="enviar()" class="form-width">
+      
+      <h2 class="ion-text-center">Registro</h2>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+      <ion-item fill="outline" mode="md">
+        <ion-label position="floating">Nombre</ion-label>
+        <ion-input formControlName="nombre"></ion-input>
+      </ion-item>
+      <small class="err" *ngIf="registerForm.get('nombre')?.touched && registerForm.get('nombre')?.invalid">
+        Mínimo 3 letras.
+      </small>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+      <ion-item fill="outline" mode="md">
+        <ion-label position="floating">Teléfono (Solo números)</ion-label>
+        <ion-input formControlName="telefono" type="tel" maxlength="10" (keydown)="blockLetters($event)"></ion-input>
+      </ion-item>
+      <small class="err" *ngIf="registerForm.get('telefono')?.touched && registerForm.get('telefono')?.invalid">
+        Número obligatorio.
+      </small>
+
+      <ion-item fill="outline" mode="md">
+        <ion-label position="stacked">Fecha de Nacimiento</ion-label>
+        <ion-input formControlName="fechaNacimiento" type="date"></ion-input>
+      </ion-item>
+      <small class="err" *ngIf="registerForm.get('fechaNacimiento')?.touched && registerForm.get('fechaNacimiento')?.invalid">
+        Fecha obligatoria.
+      </small>
+
+      <ion-button expand="block" type="submit" [disabled]="registerForm.invalid" class="ion-margin-top">
+        REGISTRAR
+      </ion-button>
+
+    </form>
   </div>
 </ion-content>

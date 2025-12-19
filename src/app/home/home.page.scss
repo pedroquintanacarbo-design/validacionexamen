@@ -1,27 +1,23 @@
-#container {
-  text-align: center;
-
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
+.flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  padding: 20px;
 }
 
-#container strong {
-  font-size: 20px;
-  line-height: 26px;
+.form-width {
+  width: 100%;
+  max-width: 350px;
 }
 
-#container p {
-  font-size: 16px;
-  line-height: 22px;
-
-  color: #8c8c8c;
-
-  margin: 0;
+.err {
+  color: var(--ion-color-danger);
+  display: block;
+  margin-bottom: 15px;
+  margin-left: 5px;
 }
 
-#container a {
-  text-decoration: none;
+ion-item {
+  margin-bottom: 5px;
 }
